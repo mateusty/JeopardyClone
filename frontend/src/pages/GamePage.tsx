@@ -179,13 +179,15 @@ export function GamePage() {
     <main className={styles.page}>
       <header className={styles.topbar}>
         <div className={styles.gameIdentity}>
-          <Link className={styles.brand} to="/">Jeopardy</Link>
+          <Link to="/" className={styles.brand} aria-label="Jeopardy Club">
+            <span className={styles.brandMain}>J</span><span className={styles.brandSub}>eopardy</span>
+          </Link>
           {roomMasterName && <span className={styles.masterName}>Organizador: {roomMasterName}</span>}
         </div>
         <div className={styles.sessionControls}>
           <div className={styles.roomCode}><span>CÓDIGO DA SALA</span><strong>{roomId}</strong></div>
           <div className={connected ? styles.connection : styles.disconnected}>
-            <span />{connected ? 'Ao vivo' : 'Reconectando'}
+            <span aria-hidden="true" />{connected ? 'Ao vivo' : 'Reconectando'}
           </div>
           <button className={styles.leaveButton} onClick={leaveGame} type="button">Sair</button>
         </div>

@@ -61,10 +61,10 @@ export function LobbyPage() {
   return (
     <main className={styles.page}>
       <header className={styles.pageHeader}>
-        <div className={styles.brand}>
-          <span>Jeopardy</span>
-        </div>
-        <Link className={styles.manageLink} to="/questions">Gerenciar perguntas</Link>
+        <Link to="/" className={styles.brand} aria-label="Jeopardy Club">
+          <span className={styles.brandMain}>Jeopardy</span>
+          <span className={styles.brandSub}>Club</span>
+        </Link>
       </header>
 
       <section className={styles.hero}>
@@ -84,14 +84,14 @@ export function LobbyPage() {
             onChange={(event) => setHostName(event.target.value)}
             required
           />
+          <div className={styles.fieldSpacer} aria-hidden="true" />
           <button className={styles.primaryButton} disabled={!connected || requestPending} type="submit">
-            {pending === 'create' ? 'Criando sala…' : 'Criar partida'} <span aria-hidden="true">↗</span>
+            {pending === 'create' ? 'Criando sala…' : 'Criar partida'}
           </button>
         </form>
 
         <form className={styles.card} onSubmit={enterGame}>
           <h2>Entre na sala</h2>
-          <p>O código diferencia maiúsculas e minúsculas.</p>
           <label htmlFor="join-name">Seu nome</label>
           <input
             id="join-name"
@@ -116,12 +116,12 @@ export function LobbyPage() {
             required
           />
           <button className={styles.secondaryButton} disabled={!connected || requestPending} type="submit">
-            {pending === 'join' && !joinError ? 'Entrando…' : 'Entrar na partida'} <span aria-hidden="true">→</span>
+            {pending === 'join' && !joinError ? 'Entrando…' : 'Entrar na partida'}
           </button>
         </form>
       </div>
       <footer className={styles.footer}>
-        <span className={connected ? styles.online : styles.offline} />
+        <span className={connected ? styles.statusDot + ' ' + styles.online : styles.statusDot + ' ' + styles.offline} aria-hidden="true" />
         {connected ? 'Conectado' : connectionError ?? 'Conectando…'}
         {(pending === 'join' ? joinError : null) && (
           <span className={styles.feedback} role="alert">{joinError}</span>

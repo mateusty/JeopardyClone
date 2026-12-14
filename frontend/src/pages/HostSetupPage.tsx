@@ -65,7 +65,9 @@ export function HostSetupPage() {
   return (
     <main className={styles.page}>
       <header className={styles.topbar}>
-        <Link className={styles.brand} to="/">J<span>eopardy</span></Link>
+        <Link to="/" className={styles.brand} aria-label="Jeopardy Club">
+          <span className={styles.brandMain}>J</span><span className={styles.brandSub}>eopardy</span>
+        </Link>
         <div className={styles.roomBadge}>SALA <strong>{roomId}</strong></div>
       </header>
 
@@ -110,9 +112,11 @@ export function HostSetupPage() {
                 onClick={() => toggleTheme(name)}
                 type="button"
               >
-                <span className={styles.checkbox}>{selected ? '✓' : ''}</span>
-                <span className={styles.themeName}>{name}</span>
-                <span className={styles.questionCount}>{count} questões</span>
+                <div className={styles.themeContent}>
+                  <span className={styles.checkbox}>{selected ? '✓' : ''}</span>
+                  <span className={styles.themeName}>{name}</span>
+                  <span className={styles.questionCount}>{count} questões</span>
+                </div>
               </button>
             );
           })}
@@ -134,7 +138,7 @@ export function HostSetupPage() {
           onClick={startGame}
           type="button"
         >
-          Ir para o tabuleiro <span aria-hidden="true">↗</span>
+          Ir para o tabuleiro
         </button>
       </footer>
     </main>
