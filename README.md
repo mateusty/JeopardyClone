@@ -194,7 +194,3 @@ npx prisma studio    # UI do banco
 - [ ] Testes automatizados (Vitest + Playwright)
 - [ ] Internacionalização (i18n)
 - [ ] Tema escuro/claro toggle (hoje usa `prefers-color-scheme`)
-
----
-
-**Dúvidas?** Abra uma *Issue* no GitHub.
